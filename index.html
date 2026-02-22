@@ -1,0 +1,60 @@
+<!Doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div
+      class="head"
+      style="
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+      "
+    >
+      <input
+        style="font-size: 30px"
+        id="artist"
+        type="text"
+        placeholder="enter the name..."
+      />
+      <input
+        style="font-size: 30px"
+        id="title"
+        type="text"
+        placeholder="enter the name..."
+      />
+      <button style="font-size: 30px" id="btn">click</button>
+    </div>
+    <div class="container">
+      <!-- <div class="">
+        <h1></h1>
+        <p></p>
+      </div> -->
+    </div>
+    <script>
+      let artist = document.getElementById("artist");
+      let title = document.getElementById("title");
+      const btn = document.getElementById("btn");
+      const container = document.querySelector(".container");
+
+      btn.addEventListener("click", async function song() {
+        artist = artist.value;
+        title = title.value;
+        const URL = `https://api.lyrics.ovh/v1/${artist}/${title}`;
+        const promise = await fetch(URL);
+        const data = await promise.json();
+        console.log(data);
+        const div = document.createElement("div");
+        div.innerHTML = `<div class="">
+        <h1>${artist} ${title}</h1>
+        <p>${data.lyrics}</p>
+      </div>`;
+        container.appendChild(div);
+      });
+    </script>
+  </body>
+</html>
